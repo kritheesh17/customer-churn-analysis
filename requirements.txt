@@ -1,0 +1,11 @@
+pandas>=2.2.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+requests>=2.31.0
+jupyterlab>=4.0.0
+nbconvert>=7.16.0
+nbformat>=5.10.0
+nbclient>=0.10.0
+ipykernel>=6.29.0
+pytest>=8.0.0

@@ -1,0 +1,6 @@
+MonthlyChargesBand,customers,churned_customers,retained_customers,churn_percentage
+Under $35,1731,188,1543,10.86
+$35–$55,889,246,643,27.67
+$55–$75,1295,351,944,27.1
+$75–$95,1820,662,1158,36.37
+$95 and above,1308,422,886,32.26

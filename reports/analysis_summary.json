@@ -1,0 +1,525 @@
+{
+  "dataset_source": {
+    "primary_kaggle_url": "https://www.kaggle.com/datasets/blastchar/telco-customer-churn",
+    "direct_csv_url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "local_raw_path": "data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv"
+  },
+  "cleaning_report": {
+    "raw_rows": 7043,
+    "raw_columns": 21,
+    "cleaned_rows": 7043,
+    "cleaned_columns": 24,
+    "records_removed": 0,
+    "columns": [
+      "customerID",
+      "gender",
+      "SeniorCitizen",
+      "Partner",
+      "Dependents",
+      "tenure",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod",
+      "MonthlyCharges",
+      "TotalCharges",
+      "Churn"
+    ],
+    "raw_null_counts": {
+      "customerID": 0,
+      "gender": 0,
+      "SeniorCitizen": 0,
+      "Partner": 0,
+      "Dependents": 0,
+      "tenure": 0,
+      "PhoneService": 0,
+      "MultipleLines": 0,
+      "InternetService": 0,
+      "OnlineSecurity": 0,
+      "OnlineBackup": 0,
+      "DeviceProtection": 0,
+      "TechSupport": 0,
+      "StreamingTV": 0,
+      "StreamingMovies": 0,
+      "Contract": 0,
+      "PaperlessBilling": 0,
+      "PaymentMethod": 0,
+      "MonthlyCharges": 0,
+      "TotalCharges": 0,
+      "Churn": 0
+    },
+    "whitespace_only_counts": {
+      "TotalCharges": 11
+    },
+    "duplicate_rows": 0,
+    "duplicate_customer_ids": 0,
+    "tenure_range": [
+      0,
+      72
+    ],
+    "monthly_charges_range": [
+      18.25,
+      118.75
+    ],
+    "total_charges_range": [
+      18.8,
+      8684.8
+    ],
+    "total_charges_blank_investigation": {
+      "count": 11,
+      "all_have_zero_tenure": true,
+      "total_zero_tenure_records": 11,
+      "churn_breakdown": {
+        "No": 11
+      },
+      "contract_breakdown": {
+        "Two year": 10,
+        "One year": 1
+      },
+      "raw_string_values": [
+        " "
+      ],
+      "decision": "Retain all 7,043 records. The 11 coerced NaN values in TotalCharges correspond exactly to the 11 new customers with tenure == 0 who have not yet completed a first billing cycle (all 11 have valid MonthlyCharges and Churn == 'No'). Because none of the core churn comparisons drop rows on TotalCharges, keeping all records prevents silent removal of valid customers."
+    }
+  },
+  "overall_churn": {
+    "total_customers": 7043,
+    "churned_customers": 1869,
+    "retained_customers": 5174,
+    "churn_rate_pct": 26.54
+  },
+  "group_comparisons": {
+    "contract": [
+      {
+        "Contract": "Month-to-month",
+        "customers": 3875,
+        "churned_customers": 1655,
+        "retained_customers": 2220,
+        "churn_percentage": 42.71
+      },
+      {
+        "Contract": "One year",
+        "customers": 1473,
+        "churned_customers": 166,
+        "retained_customers": 1307,
+        "churn_percentage": 11.27
+      },
+      {
+        "Contract": "Two year",
+        "customers": 1695,
+        "churned_customers": 48,
+        "retained_customers": 1647,
+        "churn_percentage": 2.83
+      }
+    ],
+    "tenure": [
+      {
+        "TenureGroup": "0–12 months",
+        "customers": 2186,
+        "churned_customers": 1037,
+        "retained_customers": 1149,
+        "churn_percentage": 47.44
+      },
+      {
+        "TenureGroup": "13–24 months",
+        "customers": 1024,
+        "churned_customers": 294,
+        "retained_customers": 730,
+        "churn_percentage": 28.71
+      },
+      {
+        "TenureGroup": "25–48 months",
+        "customers": 1594,
+        "churned_customers": 325,
+        "retained_customers": 1269,
+        "churn_percentage": 20.39
+      },
+      {
+        "TenureGroup": "49–72 months",
+        "customers": 2239,
+        "churned_customers": 213,
+        "retained_customers": 2026,
+        "churn_percentage": 9.51
+      }
+    ],
+    "payment_method": [
+      {
+        "PaymentMethod": "Electronic check",
+        "customers": 2365,
+        "churned_customers": 1071,
+        "retained_customers": 1294,
+        "churn_percentage": 45.29
+      },
+      {
+        "PaymentMethod": "Mailed check",
+        "customers": 1612,
+        "churned_customers": 308,
+        "retained_customers": 1304,
+        "churn_percentage": 19.11
+      },
+      {
+        "PaymentMethod": "Bank transfer (automatic)",
+        "customers": 1544,
+        "churned_customers": 258,
+        "retained_customers": 1286,
+        "churn_percentage": 16.71
+      },
+      {
+        "PaymentMethod": "Credit card (automatic)",
+        "customers": 1522,
+        "churned_customers": 232,
+        "retained_customers": 1290,
+        "churn_percentage": 15.24
+      }
+    ],
+    "monthly_charges": [
+      {
+        "MonthlyChargesBand": "Under $35",
+        "customers": 1731,
+        "churned_customers": 188,
+        "retained_customers": 1543,
+        "churn_percentage": 10.86
+      },
+      {
+        "MonthlyChargesBand": "$35–$55",
+        "customers": 889,
+        "churned_customers": 246,
+        "retained_customers": 643,
+        "churn_percentage": 27.67
+      },
+      {
+        "MonthlyChargesBand": "$55–$75",
+        "customers": 1295,
+        "churned_customers": 351,
+        "retained_customers": 944,
+        "churn_percentage": 27.1
+      },
+      {
+        "MonthlyChargesBand": "$75–$95",
+        "customers": 1820,
+        "churned_customers": 662,
+        "retained_customers": 1158,
+        "churn_percentage": 36.37
+      },
+      {
+        "MonthlyChargesBand": "$95 and above",
+        "customers": 1308,
+        "churned_customers": 422,
+        "retained_customers": 886,
+        "churn_percentage": 32.26
+      }
+    ]
+  },
+  "monthly_charges_distribution_by_churn": [
+    {
+      "Churn": "No",
+      "count": 5174,
+      "mean": 61.27,
+      "median": 64.43,
+      "std": 31.09,
+      "min": 18.25,
+      "q25": 25.1,
+      "q75": 88.4,
+      "max": 118.75
+    },
+    {
+      "Churn": "Yes",
+      "count": 1869,
+      "mean": 74.44,
+      "median": 79.65,
+      "std": 24.67,
+      "min": 18.85,
+      "q25": 56.15,
+      "q75": 94.2,
+      "max": 118.35
+    }
+  ],
+  "top_three_churn_factors": [
+    {
+      "factor_key": "contract",
+      "factor_name": "Contract Type",
+      "highest_risk_category": "Month-to-month",
+      "highest_risk_churn_rate_pct": 42.71,
+      "highest_risk_customer_count": 3875,
+      "highest_risk_churned_count": 1655,
+      "comparison_category": "Two year",
+      "comparison_churn_rate_pct": 2.83,
+      "comparison_customer_count": 1695,
+      "absolute_diff_pp": 39.88,
+      "min_group_sample_size": 1473,
+      "rank": 1
+    },
+    {
+      "factor_key": "tenure",
+      "factor_name": "Tenure Group",
+      "highest_risk_category": "0–12 months",
+      "highest_risk_churn_rate_pct": 47.44,
+      "highest_risk_customer_count": 2186,
+      "highest_risk_churned_count": 1037,
+      "comparison_category": "49–72 months",
+      "comparison_churn_rate_pct": 9.51,
+      "comparison_customer_count": 2239,
+      "absolute_diff_pp": 37.93,
+      "min_group_sample_size": 1024,
+      "rank": 2
+    },
+    {
+      "factor_key": "payment_method",
+      "factor_name": "Payment Method",
+      "highest_risk_category": "Electronic check",
+      "highest_risk_churn_rate_pct": 45.29,
+      "highest_risk_customer_count": 2365,
+      "highest_risk_churned_count": 1071,
+      "comparison_category": "Credit card (automatic)",
+      "comparison_churn_rate_pct": 15.24,
+      "comparison_customer_count": 1522,
+      "absolute_diff_pp": 30.04,
+      "min_group_sample_size": 1522,
+      "rank": 3
+    }
+  ],
+  "all_primary_factors_ranked": [
+    {
+      "factor_key": "contract",
+      "factor_name": "Contract Type",
+      "highest_risk_category": "Month-to-month",
+      "highest_risk_churn_rate_pct": 42.71,
+      "highest_risk_customer_count": 3875,
+      "highest_risk_churned_count": 1655,
+      "comparison_category": "Two year",
+      "comparison_churn_rate_pct": 2.83,
+      "comparison_customer_count": 1695,
+      "absolute_diff_pp": 39.88,
+      "min_group_sample_size": 1473,
+      "rank": 1
+    },
+    {
+      "factor_key": "tenure",
+      "factor_name": "Tenure Group",
+      "highest_risk_category": "0–12 months",
+      "highest_risk_churn_rate_pct": 47.44,
+      "highest_risk_customer_count": 2186,
+      "highest_risk_churned_count": 1037,
+      "comparison_category": "49–72 months",
+      "comparison_churn_rate_pct": 9.51,
+      "comparison_customer_count": 2239,
+      "absolute_diff_pp": 37.93,
+      "min_group_sample_size": 1024,
+      "rank": 2
+    },
+    {
+      "factor_key": "payment_method",
+      "factor_name": "Payment Method",
+      "highest_risk_category": "Electronic check",
+      "highest_risk_churn_rate_pct": 45.29,
+      "highest_risk_customer_count": 2365,
+      "highest_risk_churned_count": 1071,
+      "comparison_category": "Credit card (automatic)",
+      "comparison_churn_rate_pct": 15.24,
+      "comparison_customer_count": 1522,
+      "absolute_diff_pp": 30.04,
+      "min_group_sample_size": 1522,
+      "rank": 3
+    },
+    {
+      "factor_key": "monthly_charges",
+      "factor_name": "Monthly Charges Band",
+      "highest_risk_category": "$75–$95",
+      "highest_risk_churn_rate_pct": 36.37,
+      "highest_risk_customer_count": 1820,
+      "highest_risk_churned_count": 662,
+      "comparison_category": "Under $35",
+      "comparison_churn_rate_pct": 10.86,
+      "comparison_customer_count": 1731,
+      "absolute_diff_pp": 25.51,
+      "min_group_sample_size": 889,
+      "rank": 4
+    }
+  ],
+  "secondary_feature_scan": [
+    {
+      "feature": "InternetService",
+      "highest_risk_category": "Fiber optic",
+      "highest_risk_churn_rate_pct": 41.89,
+      "highest_risk_customer_count": 3096,
+      "comparison_category": "No",
+      "comparison_churn_rate_pct": 7.4,
+      "absolute_diff_pp": 34.49
+    },
+    {
+      "feature": "OnlineSecurity",
+      "highest_risk_category": "No",
+      "highest_risk_churn_rate_pct": 41.77,
+      "highest_risk_customer_count": 3498,
+      "comparison_category": "No internet service",
+      "comparison_churn_rate_pct": 7.4,
+      "absolute_diff_pp": 34.36
+    },
+    {
+      "feature": "TechSupport",
+      "highest_risk_category": "No",
+      "highest_risk_churn_rate_pct": 41.64,
+      "highest_risk_customer_count": 3473,
+      "comparison_category": "No internet service",
+      "comparison_churn_rate_pct": 7.4,
+      "absolute_diff_pp": 34.23
+    },
+    {
+      "feature": "OnlineBackup",
+      "highest_risk_category": "No",
+      "highest_risk_churn_rate_pct": 39.93,
+      "highest_risk_customer_count": 3088,
+      "comparison_category": "No internet service",
+      "comparison_churn_rate_pct": 7.4,
+      "absolute_diff_pp": 32.52
+    },
+    {
+      "feature": "DeviceProtection",
+      "highest_risk_category": "No",
+      "highest_risk_churn_rate_pct": 39.13,
+      "highest_risk_customer_count": 3095,
+      "comparison_category": "No internet service",
+      "comparison_churn_rate_pct": 7.4,
+      "absolute_diff_pp": 31.72
+    },
+    {
+      "feature": "StreamingMovies",
+      "highest_risk_category": "No",
+      "highest_risk_churn_rate_pct": 33.68,
+      "highest_risk_customer_count": 2785,
+      "comparison_category": "No internet service",
+      "comparison_churn_rate_pct": 7.4,
+      "absolute_diff_pp": 26.28
+    },
+    {
+      "feature": "StreamingTV",
+      "highest_risk_category": "No",
+      "highest_risk_churn_rate_pct": 33.52,
+      "highest_risk_customer_count": 2810,
+      "comparison_category": "No internet service",
+      "comparison_churn_rate_pct": 7.4,
+      "absolute_diff_pp": 26.12
+    },
+    {
+      "feature": "SeniorCitizen",
+      "highest_risk_category": "1",
+      "highest_risk_churn_rate_pct": 41.68,
+      "highest_risk_customer_count": 1142,
+      "comparison_category": "0",
+      "comparison_churn_rate_pct": 23.61,
+      "absolute_diff_pp": 18.08
+    },
+    {
+      "feature": "PaperlessBilling",
+      "highest_risk_category": "Yes",
+      "highest_risk_churn_rate_pct": 33.57,
+      "highest_risk_customer_count": 4171,
+      "comparison_category": "No",
+      "comparison_churn_rate_pct": 16.33,
+      "absolute_diff_pp": 17.24
+    },
+    {
+      "feature": "Dependents",
+      "highest_risk_category": "No",
+      "highest_risk_churn_rate_pct": 31.28,
+      "highest_risk_customer_count": 4933,
+      "comparison_category": "Yes",
+      "comparison_churn_rate_pct": 15.45,
+      "absolute_diff_pp": 15.83
+    },
+    {
+      "feature": "Partner",
+      "highest_risk_category": "No",
+      "highest_risk_churn_rate_pct": 32.96,
+      "highest_risk_customer_count": 3641,
+      "comparison_category": "Yes",
+      "comparison_churn_rate_pct": 19.66,
+      "absolute_diff_pp": 13.29
+    },
+    {
+      "feature": "MultipleLines",
+      "highest_risk_category": "Yes",
+      "highest_risk_churn_rate_pct": 28.61,
+      "highest_risk_customer_count": 2971,
+      "comparison_category": "No phone service",
+      "comparison_churn_rate_pct": 24.93,
+      "absolute_diff_pp": 3.68
+    },
+    {
+      "feature": "PhoneService",
+      "highest_risk_category": "Yes",
+      "highest_risk_churn_rate_pct": 26.71,
+      "highest_risk_customer_count": 6361,
+      "comparison_category": "No",
+      "comparison_churn_rate_pct": 24.93,
+      "absolute_diff_pp": 1.78
+    },
+    {
+      "feature": "gender",
+      "highest_risk_category": "Female",
+      "highest_risk_churn_rate_pct": 26.92,
+      "highest_risk_customer_count": 3488,
+      "comparison_category": "Male",
+      "comparison_churn_rate_pct": 26.16,
+      "absolute_diff_pp": 0.76
+    }
+  ],
+  "recommendations": [
+    {
+      "id": 1,
+      "title": "Incentivize Transitions from Month-to-Month to Annual or Two-Year Contracts",
+      "linked_factor": "Contract Type",
+      "problem_identified": "Month-to-month subscribers represent more than half of the customer base and account for the vast majority of churned accounts.",
+      "supporting_evidence": "Month-to-month contracts show a 42.71% churn rate (1,655 of 3,875 customers), compared with 11.27% for One-year contracts (166/1,473) and 2.83% for Two-year contracts (48/1,695) — a 39.88 percentage-point spread.",
+      "proposed_action": "Introduce structured contract-migration offers (such as a modest multi-month bill credit, complimentary add-on trial like online security or tech support, or price-lock guarantees) targeted at eligible month-to-month subscribers after their initial billing cycles.",
+      "expected_business_benefit": "Shifts at-risk flexible subscribers into longer commitment tiers associated with substantially lower observed turnover and more predictable recurring revenue.",
+      "success_metrics": [
+        "Monthly conversion rate of month-to-month customers to 1-year or 2-year plans.",
+        "Churn rate among the targeted cohort tracked via randomized A/B offer tests vs. holdout.",
+        "Net customer retention rate across converted vs. non-converted month-to-month segments."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Launch Structured First-Year Onboarding and Proactive Retention Check-Ins",
+      "linked_factor": "Tenure Group",
+      "problem_identified": "Customer attrition is heavily concentrated in the first 12 months of service, exceeding the overall churn rate of 26.54% by more than 20 percentage points.",
+      "supporting_evidence": "Customers with 0–12 months of tenure exhibit a 47.44% churn rate (1,037 of 2,186 customers), which drops to 28.71% at 13–24 months, 20.39% at 25–48 months, and 9.51% at 49–72 months — a 37.93 percentage-point difference.",
+      "proposed_action": "Implement a milestone-based onboarding journey during the first 90 to 365 days (welcome setup verification, proactive service quality check-ins around month 3 and month 6, and rapid resolution routing for early support tickets).",
+      "expected_business_benefit": "Reduces early-lifecycle friction and billing/service surprises during the window when customers are most likely to leave before establishing long-term habits.",
+      "success_metrics": [
+        "90-day, 180-day, and 12-month cohort survival rates for newly acquired customers.",
+        "First-year support ticket resolution time and post-onboarding CSAT/NPS scores.",
+        "Repeat-contact rate within 30 days of activation."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Streamline Electronic Check Billing and Promote Autopay Enrollment",
+      "linked_factor": "Payment Method",
+      "problem_identified": "Electronic check users experience a disproportionately high churn rate compared with automatic payment methods and mailed checks.",
+      "supporting_evidence": "Electronic check accounts record a 45.29% churn rate (1,071 of 2,365 customers), versus 15.24% for Credit card (automatic) (232/1,522) and 16.71% for Bank transfer (automatic) (258/1,544) — a 30.04 percentage-point gap.",
+      "proposed_action": "Audit the electronic check billing experience for payment friction or failed-payment drops, improve due-date reminders and payment UX, and offer one-time enrollment incentives (e.g., a small statement credit) for customers opting into automatic bank transfer or credit card payments.",
+      "expected_business_benefit": "Lowers involuntary payment friction and manual renewal abandonment while shifting subscribers toward payment channels associated with stronger retention.",
+      "success_metrics": [
+        "Percentage of electronic check subscribers switching to automatic bank transfer or credit card billing.",
+        "Payment failure / late-payment rates by payment method.",
+        "Comparative churn rate between autopay-enrolled cohorts and control electronic check users."
+      ]
+    }
+  ],
+  "generated_charts": {
+    "contract": "reports/charts/churn_by_contract_type.png",
+    "tenure": "reports/charts/churn_by_tenure_group.png",
+    "payment_method": "reports/charts/churn_by_payment_method.png",
+    "monthly_charges": "reports/charts/monthly_charges_vs_churn.png"
+  }
+}
